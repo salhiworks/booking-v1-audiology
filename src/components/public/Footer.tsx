@@ -22,7 +22,7 @@ export function Footer() {
         <div className="wrap footer-in">
           <div className="footer-name">
             <BrandMark className="h-12 w-12 shrink-0" />
-            <p className="break-words">{shown}</p>
+            <p className="text-balance break-words">{shown}</p>
           </div>
           <div>
             {email && (

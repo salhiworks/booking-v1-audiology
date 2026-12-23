@@ -344,13 +344,13 @@ export function Booking() {
                           >
                             {/* A single choice, so a radio-style mark: a ring, filled with a dot when chosen. */}
                             <span aria-hidden="true" className={`bk-radio ${on ? 'is-on' : ''}`} />
-                            <span className="min-w-0 break-words text-lead font-semibold leading-snug text-ink">
+                            <span className="min-w-0 text-balance break-words text-lead font-semibold leading-snug text-ink">
                               <ServiceName name={s.name} />
                             </span>{' '}
                             {/* The same fixed column of minutes and price as in the list of appointments. */}
                             <span className="bk-choice-facts tnum">
                               <span className="whitespace-nowrap">{s.duration_minutes} min</span>{' '}
-                              <span className="whitespace-nowrap">{p}</span>
+                              <span>{p}</span>
                             </span>
                           </button>
                         )

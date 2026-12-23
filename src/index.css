@@ -47,7 +47,7 @@ html.dash {
     line-height: 1.6;
   }
   h1, h2, h3, h4 {
-    @apply font-display text-ink;
+    @apply font-display font-semibold text-ink;
     line-height: 1.12;
     letter-spacing: -0.015em;
   }
@@ -190,12 +190,12 @@ html.dash {
 
   /* Appointments: minutes and price in one fixed column. */
   .visits { @apply mt-8 border-b border-line lg:mt-12; }
-  .visit { @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-5 border-t border-line py-7 md:grid-cols-[minmax(0,1fr)_13.5rem_7.5rem] md:gap-x-8 lg:gap-x-14 lg:py-9; }
+  .visit { @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-5 border-t border-line py-7 md:grid-cols-[minmax(0,1fr)_13.5rem_7.5rem] md:gap-x-8 lg:grid-cols-[minmax(0,1fr)_16rem_7.5rem] lg:gap-x-12 lg:py-9; }
   .visit-text { @apply col-span-2 min-w-0 md:col-span-1; }
   .visit-name { @apply text-balance break-words text-[1.5rem] font-semibold leading-[1.2] lg:text-[1.75rem]; }
-  .visit-about { @apply mt-2 max-w-[40rem] text-pretty text-ink-muted; }
-  .visit-start { @apply mt-2 font-semibold text-link; }
-  .visit-facts { @apply grid grid-cols-[5.5rem_auto] text-[1.375rem] font-semibold leading-tight md:grid-cols-2 md:text-right md:text-[1.5rem]; }
+  .visit-about { @apply mt-2 max-w-[46rem] text-pretty text-ink-muted; }
+  .visit-start { @apply mt-2 text-balance font-semibold text-link; }
+  .visit-facts { @apply grid grid-cols-[5.5rem_auto] text-[1.375rem] font-semibold leading-tight md:grid-cols-[6.25rem_minmax(0,1fr)] md:items-center md:text-right md:text-[1.375rem] lg:whitespace-nowrap lg:text-[1.5rem]; }
   .visit-ask { @apply text-small font-normal text-ink-muted; }
 
   /* On the day: a ring like a clock face, then the same parts in words. */
@@ -236,10 +236,10 @@ html.dash {
   .bk-step-no { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-band text-small font-semibold text-ink-muted; }
   .bk-step.is-current .bk-step-no { @apply bg-primary text-on-primary; }
   .bk-step-no.is-done { @apply bg-ok-soft text-ok-ink; }
-  .bk-step-title { @apply text-[1.625rem] font-semibold leading-[1.2] sm:text-[1.875rem]; }
+  .bk-step-title { @apply text-balance text-[1.625rem] font-semibold leading-[1.2] sm:text-[1.875rem]; }
   .bk-choices { @apply mt-6 grid grid-cols-1 gap-3; }
   .bk-choice { @apply grid min-h-[76px] grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-4 rounded-[12px] border border-control bg-paper px-4 py-4 text-left transition-colors duration-150 hover:border-focus sm:grid-cols-[1.75rem_minmax(0,1fr)_auto] sm:px-5; }
-  .bk-choice-facts { @apply col-start-2 mt-1 grid grid-cols-[4.75rem_auto] text-body text-ink-muted sm:col-start-3 sm:mt-0 sm:grid-cols-[4.75rem_4.75rem] sm:text-right sm:font-semibold sm:text-ink; }
+  .bk-choice-facts { @apply col-start-2 mt-1 grid grid-cols-[4.75rem_auto] text-body text-ink-muted sm:col-start-3 sm:mt-0 sm:grid-cols-[4.75rem_5.75rem] sm:text-right sm:font-semibold sm:text-ink; }
   .bk-radio { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }
   .bk-radio.is-on { @apply border-focus; }
   .bk-radio.is-on::after { content: ''; @apply h-3.5 w-3.5 rounded-full bg-focus; }
@@ -279,7 +279,7 @@ html.dash {
   .footer-fill { @apply bg-primary; }
   .footer-in { @apply grid grid-cols-1 gap-x-12 gap-y-9 pt-4 md:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]; }
   .footer-name { @apply flex items-start gap-5 text-[1.875rem] font-semibold leading-[1.12] md:col-span-2 lg:col-span-1 lg:text-[2.25rem]; font-variation-settings: 'FLAR' 100; letter-spacing: -0.02em; }
-  .footer-link { @apply flex text-balance min-h-[48px] items-center decoration-2 underline-offset-4 hover:underline; }
+  .footer-link { @apply flex min-h-[48px] items-center text-balance py-[9px] decoration-2 underline-offset-4 hover:underline; }
   .footer-hours { @apply space-y-2 lg:pt-2.5; }
   .footer-hours li { @apply sm:flex sm:justify-between sm:gap-x-6; }
   .footer-hours li > * { @apply block sm:inline; }

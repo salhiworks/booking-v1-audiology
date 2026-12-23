@@ -66,7 +66,7 @@ export function DayStrip({
         ref={scroller}
         role="group"
         aria-labelledby="day-strip-label"
-        className="-mx-1 flex snap-x gap-2.5 overflow-x-auto px-1 pb-2 pt-1 [scrollbar-width:thin]"
+        className="-mx-1 flex snap-x scroll-px-1 gap-2.5 overflow-x-auto px-1 pb-2 pt-1 [scrollbar-width:thin]"
       >
         {days.map(({ day, key, free }) => {
           const on = key === selected

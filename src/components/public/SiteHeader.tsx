@@ -38,7 +38,7 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 whitespace-nowrap xl:flex">
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} className="site-link">
               {l.label}
@@ -49,7 +49,7 @@ export function SiteHeader() {
           </a>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1 xl:hidden">
           {/* Writing comes first here: a phone call can be the hard part. */}
           {email ? (
             <a href={`mailto:${email}`} className="btn-quiet h-12 w-12 !min-h-[48px] !px-0 sm:hidden">
@@ -61,7 +61,7 @@ export function SiteHeader() {
               <Phone size={22} aria-hidden="true" />
             </a>
           ) : null}
-          <a href="#book" className="btn-primary hidden sm:inline-flex">
+          <a href="#book" className="btn-primary hidden whitespace-nowrap sm:inline-flex">
             Book an appointment
           </a>
           <button
@@ -77,7 +77,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div id={menuId} hidden={!open} className="border-t border-line bg-page lg:hidden">
+      <div id={menuId} hidden={!open} className="border-t border-line bg-page xl:hidden">
         <nav aria-label="Mobile" className="wrap flex flex-col py-3">
           {LINKS.map((l) => (
             <a
