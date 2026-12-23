@@ -19,7 +19,7 @@ export function HourRing({ parts, className = '' }: { parts: RingPart[]; classNa
   const gap = whole / 150
   let from = 0
   return (
-    <svg viewBox="0 0 400 400" className={className} aria-hidden="true" focusable="false">
+    <svg viewBox="17 17 366 366" className={className} aria-hidden="true" focusable="false">
       {parts.map((p, i) => {
         const [a, b] = [from + gap / 2, from + p.minutes - gap / 2]
         const [x1, y1] = point(a, whole)

@@ -42,7 +42,7 @@ export function Location() {
           )}
           {!loading && closures.length > 0 && (
             <div className="mt-8">
-              <h3 className="text-title">Also closed</h3>
+              <h3 className="text-title font-semibold">Also closed</h3>
               <ul className="mt-2">
                 {closures.map((b) => (
                   <li key={b.id} className="flex flex-wrap justify-between gap-x-6 py-1.5">

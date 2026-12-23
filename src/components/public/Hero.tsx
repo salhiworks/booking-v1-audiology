@@ -21,7 +21,7 @@ export function Hero({ marked, onToggle }: { marked: string[]; onToggle: (id: st
     <section id="top" aria-labelledby="hero-title" className="hero scroll-mt-24">
       <div className="wrap">
         <h1 id="hero-title" className="hero-title">
-          <span className="block">Missing parts of conversations?</span> <span className="block">Start with a hearing test.</span>
+          <span className="block text-balance">Missing parts of conversations?</span> <span className="block text-balance">Start with a hearing test.</span>
         </h1>
         <p className="hero-lead">Book for yourself or for someone in your family. No phone call needed.</p>
         <div className="hero-ways">
@@ -51,7 +51,7 @@ export function Hero({ marked, onToggle }: { marked: string[]; onToggle: (id: st
         </div>
 
         <h2 id="sounds-title" className="sounds-title">
-          Which everyday sounds are hard for you?
+          From quiet to loud, which sounds are hard for you?
         </h2>
         <SoundChart marked={marked} onToggle={onToggle} labelledBy="sounds-title" describedBy="sounds-note" />
       </div>

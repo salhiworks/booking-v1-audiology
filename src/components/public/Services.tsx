@@ -1,5 +1,5 @@
 import { Mail, Phone } from 'lucide-react'
-import { useBusiness, useBusinessIdentity } from '@/hooks/useBusiness'
+import { START_HERE, useBusiness, useBusinessIdentity } from '@/hooks/useBusiness'
 import { useBookingIntent } from '@/hooks/useBookingIntent'
 import { formatFee } from '@/lib/serviceFacts'
 import { telHref } from '@/lib/links'
@@ -51,6 +51,7 @@ export function Services() {
                     <ServiceName name={s.name} />
                   </h3>
                   {s.description && <p className="visit-about">{s.description}</p>}
+                  {s.name === START_HERE && services.length > 1 && <p className="visit-start">Not sure which to choose? Start here.</p>}
                 </div>
                 <p className="visit-facts tnum">
                   <span>{s.duration_minutes} min</span>

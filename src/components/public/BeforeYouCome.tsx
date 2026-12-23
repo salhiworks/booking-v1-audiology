@@ -22,7 +22,10 @@ export function BeforeYouCome({ marked }: { marked: string[] }) {
           </h2>
           <p className="section-lead">What happens at a full hearing test, and how long each part takes.</p>
         </div>
-        <HourRing parts={STEPS} className="day-ring" />
+        <div>
+          <HourRing parts={STEPS} className="day-ring" />
+          {STEPS.some((s) => s.quiet) && <p className="day-key">The thin line is the quiet part.</p>}
+        </div>
         <ol className="day-steps">
           {STEPS.map((s, i) => (
             <li key={s.title} className="day-step">
@@ -31,7 +34,7 @@ export function BeforeYouCome({ marked }: { marked: string[] }) {
               </span>
               <div className="min-w-0">
                 <h3 className="day-title">{s.title}</h3>
-                <p className="mt-1.5 text-ink-muted">{s.body}</p>
+                <p className="mt-1.5 text-pretty text-ink-muted">{s.body}</p>
                 {s.talk && marked.length > 0 && <p className="mt-2 font-semibold text-link">You marked {inWords(marked)}.</p>}
               </div>
               <p className="day-min tnum">{s.minutes} min</p>

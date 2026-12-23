@@ -12,9 +12,13 @@ const last = SOUNDS[n - 1].decibels
 const X = [-3, -0.4, ...SOUNDS.map((_, i) => (i + 0.5) / n), 1.4, 4]
 const Y = [first - 6, first - 5, ...SOUNDS.map((s) => s.decibels), last + 6, last + 7]
 
-// Slopes for a smooth curve that stays monotone (Fritsch and Carlson).
+// Slopes: the average climb around each point, held back where the line could otherwise dip.
 const d = X.slice(1).map((x, i) => (Y[i + 1] - Y[i]) / (x - X[i]))
-const m = X.map((_, i) => (i === 0 ? d[0] : i === X.length - 1 ? d[i - 1] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])))
+const m = X.map((_, i) => {
+  if (i === 0) return d[0]
+  if (i === X.length - 1) return d[i - 1]
+  return Math.max(0, Math.min((Y[i + 1] - Y[i - 1]) / (X[i + 1] - X[i - 1]), 3 * d[i - 1], 3 * d[i]))
+})
 
 function at(x: number): [level: number, slope: number] {
   let i = X.findIndex((v) => v >= x) - 1

@@ -241,7 +241,7 @@ export function Booking() {
           <p className="bk-intro">
             Three short steps. Your request stays pending until the clinic confirms it.
           </p>
-          <p className="mt-3">
+          <p className="mt-3 text-pretty">
             <strong className="font-semibold">Sudden hearing loss?</strong> See a doctor or go to urgent care right away.
           </p>
         </div>
@@ -714,7 +714,7 @@ function Summary({
           .map((r) => (
             <div
               key={r.label}
-              className={compact ? 'grid grid-cols-[5rem_minmax(0,1fr)] gap-3 px-4 py-2.5' : 'flex justify-between gap-4 px-4 py-3'}
+              className={compact ? 'grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 px-5 py-2.5' : 'flex justify-between gap-4 px-5 py-3'}
             >
               <dt className="text-small text-ink-muted">{r.label}</dt>
               <dd
