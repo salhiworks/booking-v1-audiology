@@ -1,16 +1,18 @@
 import { Check } from 'lucide-react'
 import { SOUNDS } from '@/data/sounds'
-import { levelAt, soundLine } from '@/lib/soundLine'
+import { climbAt, levelAt, soundLine } from '@/lib/soundLine'
 
 const n = SOUNDS.length
 
 // Wide screens: quiet on the left, loud on the right, 100 decibels tall. The shape runs past both ends.
 const across = (x: number, level: number): [number, number] => [x * 1000, 100 - level]
 const HILL = `${soundLine(-2.5, 3.5, across)}L3500 101L-2500 101Z`
+// A marked slice starts just under the edge, so the heather shape itself stays visible as the line above it.
+const EDGE = 1.1
 const slice = (i: number) => {
   const [a, b] = [i / n, (i + 1) / n]
-  const line = soundLine(a, b, across)
-  return { box: `${a * 1000} 0 ${1000 / n} 100`, line, area: `${line}L${b * 1000} 101L${a * 1000} 101Z` }
+  const top = soundLine(a, b, (x, level) => [x * 1000, 100 - level + EDGE])
+  return { box: `${a * 1000} 0 ${1000 / n} 100`, area: `${top}L${b * 1000} 101L${a * 1000} 101Z` }
 }
 
 // Phones: the same line turned on its side. Quiet at the top, loud at the bottom, growing from the right edge.
@@ -18,13 +20,13 @@ const REACH = 0.47
 const down = (x: number, level: number): [number, number] => [100 - level * REACH, x * 100]
 const row = (i: number) => {
   const [a, b] = [i / n, (i + 1) / n]
-  const line = soundLine(a, b, down)
-  return { box: `0 ${a * 100} 100 ${100 / n}`, line, area: `${line}L101 ${b * 100}L101 ${a * 100}Z` }
+  const edge = soundLine(a, b, (x, level) => [100 - level * REACH + EDGE, x * 100])
+  return { box: `0 ${a * 100} 100 ${100 / n}`, area: `${edge}L101 ${b * 100}L101 ${a * 100}Z` }
 }
 // Above the first row the shape thins out to nothing.
 const [TOP] = down(0, levelAt(0))
-const SLOPE = down(0, (levelAt(0.02) - levelAt(0)) * 50)[0] - 100
-const HANG = `M101 -36C100 -26 ${(TOP - SLOPE * 0.12).toFixed(1)} -12 ${TOP.toFixed(1)} 0${soundLine(0, 1, down).replace(/^M[^C]+/, '')}L101 100Z`
+const LEAN = (climbAt(0) * REACH) / 100
+const HANG = `M101 -36C100 -26 ${(TOP + LEAN * 12).toFixed(1)} -12 ${TOP.toFixed(1)} 0${soundLine(0, 1, down).replace(/^M[^C]+/, '')}L101 100Z`
 const SHAPES = SOUNDS.map((_, i) => ({ across: slice(i), down: row(i) }))
 
 /**
@@ -50,7 +52,7 @@ export function SoundChart({ marked, onToggle, labelledBy, describedBy }: { mark
             aria-pressed={on}
             onClick={() => onToggle(s.id)}
             className={`sound ${on ? 'is-on' : ''}`}
-            style={{ '--level': s.decibels, '--reach': `${s.decibels * REACH}%` } as React.CSSProperties}
+            style={{ '--level': s.decibels, '--reach': `${s.decibels * REACH}%`, '--climb': climbAt((i + 0.5) / n) } as React.CSSProperties}
           >
             <svg className="sound-shape is-across" viewBox={shape.across.box} preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path className="sound-area" d={shape.across.area} />

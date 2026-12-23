@@ -132,13 +132,13 @@ html.dash {
   .sounds-hill.is-across { @apply hidden; }
   .sounds-hill.is-down { @apply h-full; }
   .sound { @apply relative flex min-h-[74px] w-full flex-col justify-center overflow-hidden py-2 pl-4 text-left outline-none sm:pl-6; padding-right: calc(var(--reach) + 24px); }
-  .sound-shape { @apply pointer-events-none absolute inset-0 h-full w-full; }
+  .sound-shape { @apply pointer-events-none absolute left-0 top-[2px] w-full; height: calc(100% - 4px); }
   .sound-shape.is-across { @apply hidden; }
-  .sound-area { fill: transparent; stroke: transparent; stroke-width: 4; vector-effect: non-scaling-stroke; transition: fill 150ms ease-out; }
+  .sound-area { fill: transparent; transition: fill 150ms ease-out; }
   .sound-name { @apply relative self-start rounded-[4px] text-body font-semibold leading-[1.25] text-ink; }
   .sound-level { @apply relative text-small leading-snug text-ink-muted; }
   .sound-point { @apply absolute top-1/2 flex h-[34px] w-[34px] items-center justify-center rounded-full border-[3px] border-primary bg-paper text-on-primary; right: var(--reach); transform: translate(50%, -50%); }
-  .sound.is-on .sound-area { fill: rgb(var(--primary-tint)); stroke: rgb(var(--primary)); }
+  .sound.is-on .sound-area { fill: rgb(var(--primary-tint)); }
   .sound.is-on .sound-point { @apply bg-primary; }
   .sound:focus-visible .sound-name { outline: 3px solid rgb(var(--focus)); outline-offset: 4px; }
 
@@ -158,12 +158,13 @@ html.dash {
     .sounds-hill.is-across { @apply block h-full; }
     .sounds-hill.is-down { @apply hidden; }
     .sound { @apply block min-h-0 overflow-visible p-0 text-center; height: calc(var(--level) / 100 * var(--tall) + 84px); }
-    .sound-shape { @apply top-auto; height: var(--tall); }
+    .sound-shape { @apply bottom-0 left-[2px] top-auto; width: calc(100% - 4px); height: var(--tall); }
     .sound-shape.is-across { @apply block; }
     .sound-shape.is-down { @apply hidden; }
     .sound:hover .sound-area { fill: rgb(var(--primary-dark)); }
     .sound.is-on:hover .sound-area { fill: rgb(var(--primary-tint)); }
-    .sound-name { @apply absolute left-1/2 w-max -translate-x-1/2 text-balance; max-width: calc(100% - 0.75rem); bottom: calc(var(--level) / 100 * var(--tall) + 26px); }
+    /* Where the line climbs fast, the name leans back a little so the line never touches it. */
+    .sound-name { @apply absolute left-1/2 w-max text-balance; max-width: calc(100% - 0.75rem); bottom: calc(var(--level) / 100 * var(--tall) + 28px); transform: translateX(calc(-50% - var(--climb) * 0.15px)); }
     .sound-point { right: 50%; top: auto; bottom: calc(var(--level) / 100 * var(--tall)); transform: translate(50%, 50%); }
     .sound-level { @apply absolute inset-x-0 bottom-3 text-[1.625rem] font-semibold leading-none text-on-primary; }
     .sound-unit { @apply text-small font-normal; }
@@ -217,7 +218,8 @@ html.dash {
   /* You don't have to call: the photo runs to the edge of the screen. */
   .contact { @apply grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_56%] lg:items-stretch; }
   .contact-photo { @apply aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:order-2 lg:aspect-auto lg:h-full lg:min-h-[42rem]; object-position: 58% 50%; }
-  .contact-text { @apply px-4 py-12 sm:px-6 sm:py-16 lg:self-center lg:py-24 lg:pr-16; padding-left: max(1rem, calc(50vw - 38rem)); }
+  .contact-text { @apply px-4 py-12 sm:px-6 sm:py-16 lg:self-center lg:py-24 lg:pr-16; }
+  @media (min-width: 1024px) { .contact-text { padding-left: max(2rem, calc(50vw - 38rem)); } }
   .contact-list { @apply mt-8 space-y-5; }
   .contact-list dt { @apply text-small text-ink-muted; }
   .contact-link { @apply inline-flex min-h-[48px] items-center text-[1.375rem] lg:text-[1.5rem]; }

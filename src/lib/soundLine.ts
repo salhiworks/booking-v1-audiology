@@ -33,6 +33,8 @@ function at(x: number): [level: number, slope: number] {
 
 /** The level, in decibels, at a position along the line. */
 export const levelAt = (x: number) => at(x)[0]
+/** How steeply the line climbs there, in decibels across the whole width. */
+export const climbAt = (x: number) => at(x)[1]
 
 /** The line from one position to another as cubic curves. `to2d` turns (position, level) into drawing units. */
 export function soundLine(from: number, to: number, to2d: (x: number, level: number) => [number, number]) {
