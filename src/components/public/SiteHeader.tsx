@@ -52,8 +52,9 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-1 lg:hidden">
           {/* Writing comes first here: a phone call can be the hard part. */}
           {email ? (
-            <a href={`mailto:${email}`} className="btn-quiet h-12 w-12 !min-h-[48px] !px-0 sm:hidden" aria-label={`Email ${email}`}>
+            <a href={`mailto:${email}`} className="btn-quiet h-12 w-12 !min-h-[48px] !px-0 sm:hidden">
               <Mail size={24} aria-hidden="true" />
+              <span className="sr-only">Email {email}</span>
             </a>
           ) : phone ? (
             <a href={telHref(phone)} className="btn-quiet h-12 w-12 !min-h-[48px] !px-0 sm:hidden" aria-label={`Call ${phone}`}>
