@@ -76,8 +76,8 @@ export function Hero({ marked, onToggle }: { marked: string[]; onToggle: (id: st
                   {start.duration_minutes} min{fee && ` · ${fee}`}
                 </span>
               </p>
-              <button type="button" onClick={() => requestBooking({ serviceId: start.id })} className="btn-onfill" aria-label={`Book ${start.name}`}>
-                Book this
+              <button type="button" onClick={() => requestBooking({ serviceId: start.id })} className="btn-onfill">
+                Book this<span className="sr-only">: {start.name}</span>
               </button>
             </div>
           ) : (

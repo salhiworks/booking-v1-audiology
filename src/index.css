@@ -239,7 +239,7 @@ html.dash {
   .bk-step-title { @apply text-balance text-[1.625rem] font-semibold leading-[1.2] sm:text-[1.875rem]; }
   .bk-choices { @apply mt-6 grid grid-cols-1 gap-3; }
   .bk-choice { @apply grid min-h-[76px] grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-4 rounded-[12px] border border-control bg-paper px-4 py-4 text-left transition-colors duration-150 hover:border-focus sm:grid-cols-[1.75rem_minmax(0,1fr)_auto] sm:px-5; }
-  .bk-choice-facts { @apply col-start-2 mt-1 grid grid-cols-[4.75rem_auto] text-body text-ink-muted sm:col-start-3 sm:mt-0 sm:grid-cols-[4.75rem_5.75rem] sm:text-right sm:font-semibold sm:text-ink; }
+  .bk-choice-facts { @apply col-start-2 mt-1 grid grid-cols-[4.75rem_auto] text-body text-ink-muted sm:col-start-3 sm:mt-0 sm:grid-cols-[4.75rem_6.75rem] sm:text-right sm:font-semibold sm:text-ink; }
   .bk-radio { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }
   .bk-radio.is-on { @apply border-focus; }
   .bk-radio.is-on::after { content: ''; @apply h-3.5 w-3.5 rounded-full bg-focus; }
